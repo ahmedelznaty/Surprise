@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff5f5" />
+    <title>هدية ل يويو حبيبتي 💕</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #593945;
+        --muted: #9c7782;
+        --rose: #d96c88;
+        --deep-rose: #ba4f70;
+        --paper: rgba(255, 255, 255, 0.78);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(
+            ellipse at 12% 18%,
+            rgba(255, 209, 218, 0.68),
+            transparent 34%
+          ),
+          radial-gradient(
+            ellipse at 88% 82%,
+            rgba(255, 224, 207, 0.62),
+            transparent 35%
+          ),
+          linear-gradient(145deg, #fff8f5, #fff0f3 52%, #fff8f1);
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      }
+
+      .page {
+        position: relative;
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 48px 20px;
+        isolation: isolate;
+      }
+
+      .glow {
+        position: fixed;
+        z-index: -1;
+        width: 280px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: rgba(255, 187, 204, 0.25);
+        filter: blur(2px);
+        animation: breathe 6s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+
+      .glow-one {
+        top: 8%;
+        right: 7%;
+      }
+      .glow-two {
+        bottom: 4%;
+        left: 3%;
+        animation-delay: -3s;
+      }
+
+      .card {
+        position: relative;
+        width: min(100%, 620px);
+        padding: clamp(30px, 7vw, 58px);
+        overflow: hidden;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.88);
+        border-radius: 32px;
+        background: var(--paper);
+        box-shadow:
+          0 24px 80px rgba(145, 76, 96, 0.13),
+          inset 0 1px 0 #fff;
+        backdrop-filter: blur(14px);
+        animation: arrive 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+
+      .card::before,
+      .card::after {
+        position: absolute;
+        width: 120px;
+        aspect-ratio: 1;
+        border: 1px solid rgba(217, 108, 136, 0.13);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+
+      .card::before {
+        top: -76px;
+        right: -60px;
+      }
+      .card::after {
+        bottom: -83px;
+        left: -64px;
+        width: 150px;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--deep-rose);
+        font-size: 0.9rem;
+        letter-spacing: 0.04em;
+      }
+
+      .heart-mark {
+        display: grid;
+        width: 86px;
+        height: 86px;
+        margin: 0 auto 20px;
+        place-items: center;
+        color: #fff;
+        border-radius: 28px;
+        background: linear-gradient(145deg, #f3a1b3, #d96c88);
+        box-shadow: 0 12px 28px rgba(217, 108, 136, 0.3);
+        font-size: 2.6rem;
+        animation: heartbeat 1.8s ease-in-out infinite;
+        transform: rotate(-7deg);
+      }
+
+      h1 {
+        margin: 0;
+        color: #713e50;
+        font-size: clamp(2.6rem, 11vw, 4.5rem);
+        font-weight: 750;
+        line-height: 1.15;
+      }
+
+      .subtitle {
+        margin: 12px 0 0;
+        color: var(--rose);
+        font-size: clamp(1.05rem, 4vw, 1.3rem);
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 30px 0 24px;
+        color: #e5a0b0;
+        font-size: 0.9rem;
+      }
+
+      .divider::before,
+      .divider::after {
+        height: 1px;
+        flex: 1;
+        background: linear-gradient(90deg, transparent, #efc4cd);
+        content: "";
+      }
+
+      .divider::after {
+        transform: rotate(180deg);
+      }
+
+      .note {
+        max-width: 430px;
+        margin: 0 auto;
+        color: #775a64;
+        font-size: 1.08rem;
+        line-height: 2;
+      }
+
+      .counter {
+        margin: 30px 0 24px;
+        padding: 18px 16px;
+        border: 1px solid rgba(232, 175, 188, 0.35);
+        border-radius: 20px;
+        background: rgba(255, 247, 248, 0.78);
+      }
+
+      .counter-label {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .counter-values {
+        display: flex;
+        justify-content: center;
+        gap: clamp(12px, 5vw, 30px);
+        direction: ltr;
+      }
+
+      .unit {
+        min-width: 48px;
+      }
+      .unit strong {
+        display: block;
+        color: var(--deep-rose);
+        font-size: clamp(1.35rem, 5vw, 1.8rem);
+        font-variant-numeric: tabular-nums;
+      }
+      .unit span {
+        color: var(--muted);
+        font-size: 0.77rem;
+      }
+
+      .surprise-button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 24px;
+        color: #fff;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(105deg, #e78ba1, #cc5d7b);
+        box-shadow: 0 9px 22px rgba(204, 93, 123, 0.24);
+        cursor: pointer;
+        font: inherit;
+        font-weight: 650;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .surprise-button:hover {
+        box-shadow: 0 12px 28px rgba(204, 93, 123, 0.34);
+        transform: translateY(-2px);
+      }
+
+      .surprise-button:focus-visible {
+        outline: 3px solid #793d53;
+        outline-offset: 4px;
+      }
+
+      .message {
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 0;
+        color: #77505d;
+        font-size: 1.04rem;
+        line-height: 1.9;
+      }
+
+      .message[hidden] {
+        display: none;
+      }
+      .message:not([hidden]) {
+        animation: reveal 0.6s ease both;
+      }
+      .signature {
+        margin: 14px 0 0;
+        color: var(--deep-rose);
+      }
+      .footer {
+        margin: 25px 0 0;
+        color: #ad8b95;
+        font-size: 0.82rem;
+      }
+
+      .floating-heart {
+        position: fixed;
+        z-index: -1;
+        bottom: -50px;
+        color: #e790a5;
+        opacity: 0;
+        pointer-events: none;
+        animation: float-up var(--duration) linear var(--delay) infinite;
+        left: var(--left);
+        font-size: var(--size);
+      }
+
+      .burst-heart {
+        position: fixed;
+        z-index: 3;
+        top: 56%;
+        left: 50%;
+        color: #df7893;
+        pointer-events: none;
+        animation: burst 1.15s ease-out forwards;
+      }
+
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: rotate(-7deg) scale(1);
+        }
+        8% {
+          transform: rotate(-7deg) scale(1.08);
+        }
+        16% {
+          transform: rotate(-7deg) scale(1);
+        }
+        24% {
+          transform: rotate(-7deg) scale(1.06);
+        }
+        32% {
+          transform: rotate(-7deg) scale(1);
+        }
+      }
+
+      @keyframes breathe {
+        from {
+          opacity: 0.48;
+          transform: scale(0.85);
+        }
+        to {
+          opacity: 0.9;
+          transform: scale(1.12);
+        }
+      }
+
+      @keyframes float-up {
+        0% {
+          opacity: 0;
+          transform: translateY(0) rotate(0);
+        }
+        12% {
+          opacity: 0.48;
+        }
+        85% {
+          opacity: 0.34;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-115vh) rotate(28deg);
+        }
+      }
+
+      @keyframes burst {
+        from {
+          opacity: 0.95;
+          transform: translate(-50%, -50%) scale(0.6);
+        }
+        to {
+          opacity: 0;
+          transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)))
+            scale(1.5) rotate(var(--turn));
+        }
+      }
+
+      @media (max-width: 420px) {
+        .page {
+          padding: 24px 14px;
+        }
+        .card {
+          border-radius: 26px;
+        }
+        .counter {
+          padding: 16px 10px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <span class="glow glow-one" aria-hidden="true"></span>
+      <span class="glow glow-two" aria-hidden="true"></span>
+      <div id="floating-hearts" aria-hidden="true"></div>
+
+      <article class="card">
+        <p class="eyebrow">حاجة صغيرة من قلبي ليكي</p>
+        <div class="heart-mark" aria-hidden="true">♡</div>
+        <h1>يا يويو</h1>
+        <p class="subtitle">أسبوع حلو بدأ من يوم ما عرفتك</p>
+
+        <div class="divider" aria-hidden="true">♡</div>
+        <p class="note">
+          عارفة إنهم لسه كام يوم، بس حبيت أقولك إن وجودك خلّى الأسبوع ألطف
+          بكتير. دي هدية بسيطة عشان أقولك إنك بقيتي حاجة حلوة في يومي.
+        </p>
+
+        <section class="counter" aria-label="الوقت من أول يوم">
+          <p class="counter-label">من أول خميس لحد دلوقتي 💗</p>
+          <div class="counter-values" aria-live="off">
+            <div class="unit"><strong id="days">0</strong><span>يوم</span></div>
+            <div class="unit">
+              <strong id="hours">00</strong><span>ساعة</span>
+            </div>
+            <div class="unit">
+              <strong id="minutes">00</strong><span>دقيقة</span>
+            </div>
+            <div class="unit">
+              <strong id="seconds">00</strong><span>ثانية</span>
+            </div>
+          </div>
+        </section>
+
+        <button
+          class="surprise-button"
+          id="surprise-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="love-note"
+        >
+          <span aria-hidden="true">💌</span> افتحي المفاجأة
+        </button>
+        <div class="message" id="love-note" hidden>
+          <p>
+            مبسوط إن طرقنا اتقابلت يا يويو. يا رب يبقى اللي جاي مليان ضحك
+            وذكريات حلوة سوا… وأهو دي أول ذكرى 💕
+          </p>
+          <p class="signature">من حد بيحب وجودك ♡</p>
+        </div>
+        <p class="footer">اتعملت مخصوص عشانك، بكل حب ✨</p>
+      </article>
+    </main>
+
+    <script>
+      const firstThursday = new Date(2026, 10, 26, 0, 0, 0);
+      const fields = {
+        days: document.getElementById("days"),
+        hours: document.getElementById("hours"),
+        minutes: document.getElementById("minutes"),
+        seconds: document.getElementById("seconds"),
+      };
+
+      function updateCounter() {
+        const elapsedSeconds = Math.max(
+          0,
+          Math.floor((Date.now() - firstThursday.getTime()) / 1000),
+        );
+        const days = Math.floor(elapsedSeconds / 86400);
+        const hours = Math.floor((elapsedSeconds % 86400) / 3600);
+        const minutes = Math.floor((elapsedSeconds % 3600) / 60);
+        const seconds = elapsedSeconds % 60;
+
+        fields.days.textContent = String(days);
+        fields.hours.textContent = String(hours).padStart(2, "0");
+        fields.minutes.textContent = String(minutes).padStart(2, "0");
+        fields.seconds.textContent = String(seconds).padStart(2, "0");
+      }
+
+      updateCounter();
+      window.setInterval(updateCounter, 1000);
+
+      const heartLayer = document.getElementById("floating-hearts");
+      for (let index = 0; index < 18; index += 1) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = index % 3 === 0 ? "♡" : "♥";
+        heart.style.setProperty("--left", `${Math.random() * 100}%`);
+        heart.style.setProperty("--size", `${14 + Math.random() * 20}px`);
+        heart.style.setProperty("--duration", `${11 + Math.random() * 12}s`);
+        heart.style.setProperty("--delay", `${-Math.random() * 22}s`);
+        heartLayer.appendChild(heart);
+      }
+
+      const surpriseButton = document.getElementById("surprise-button");
+      const loveNote = document.getElementById("love-note");
+
+      surpriseButton.addEventListener("click", () => {
+        loveNote.hidden = !loveNote.hidden;
+        surpriseButton.setAttribute("aria-expanded", String(!loveNote.hidden));
+        surpriseButton.innerHTML = loveNote.hidden
+          ? '<span aria-hidden="true">💌</span> افتحي المفاجأة'
+          : '<span aria-hidden="true">💗</span> خبّي المفاجأة';
+
+        if (!loveNote.hidden) {
+          for (let index = 0; index < 18; index += 1) {
+            const heart = document.createElement("span");
+            const angle = (Math.PI * 2 * index) / 18;
+            heart.className = "burst-heart";
+            heart.setAttribute("aria-hidden", "true");
+            heart.textContent = index % 2 === 0 ? "♥" : "♡";
+            heart.style.setProperty(
+              "--x",
+              `${Math.cos(angle) * (90 + Math.random() * 90)}px`,
+            );
+            heart.style.setProperty(
+              "--y",
+              `${Math.sin(angle) * (90 + Math.random() * 90)}px`,
+            );
+            heart.style.setProperty("--turn", `${Math.random() * 50 - 25}deg`);
+            document.body.appendChild(heart);
+            heart.addEventListener("animationend", () => heart.remove(), {
+              once: true,
+            });
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
